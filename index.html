@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#b83a64">
+<title>دورتي</title>
+<style>
+:root{--rose:#b83a64;--rose-d:#8f2549;--rose-l:#fbe3ec;--green:#2f8f6b;--green-l:#dff3ea;--ink:#2b2230;--mut:#7a6d80;--bg:#fff8fb;--card:#fff;--line:#f0dde6}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+.wrap{max-width:520px;margin:0 auto;padding:14px 14px 90px}
+header{display:flex;align-items:center;justify-content:space-between;padding:6px 2px 12px}
+.logo{width:22px;height:22px;vertical-align:-3px;margin-inline-end:6px}
+h1{margin:0;font-size:22px;color:var(--rose-d)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px;box-shadow:0 2px 10px rgba(184,58,100,.06)}
+.card h2{margin:0 0 10px;font-size:16px}
+.hero{text-align:center;background:linear-gradient(160deg,#fff,var(--rose-l))}
+.hero .big{font-size:44px;font-weight:800;color:var(--rose-d);line-height:1.1}
+.hero .sub{color:var(--mut);margin-top:6px}
+.hero .lbl{font-size:15px;font-weight:600}
+.ringbox{position:relative;width:210px;height:210px;margin:0 auto 6px}
+.ring{width:100%;height:100%;filter:drop-shadow(0 4px 10px rgba(184,58,100,.18))}
+.ring circle:not(:first-child){animation:dr .9s ease-out}
+@keyframes dr{from{opacity:0}to{opacity:1}}
+.ringc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:34px}
+.ringc .mid{font-size:26px;font-weight:800;color:var(--rose-d)}
+.tip{margin-top:12px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:14px}
+.hero .big{font-size:46px;white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;justify-content:center}
+.chip{background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:13px}
+.chip b{color:var(--rose-d)}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:11px 16px;min-height:44px}
+.btn{background:var(--rose);color:#fff;font-weight:700}
+.btn:active{background:var(--rose-d)}
+.btn.sec{background:var(--rose-l);color:var(--rose-d)}
+.btn.ghost{background:transparent;color:var(--rose-d);border:1px solid var(--line)}
+.btn.danger{background:#fff;color:#b3261e;border:1px solid #f0c4c0}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row>.grow{flex:1;min-width:130px}
+input[type=date],input[type=number],textarea{font:inherit;padding:10px;border:1px solid var(--line);border-radius:10px;width:100%;background:#fff;color:var(--ink)}
+label{font-size:13px;color:var(--mut);display:block;margin-bottom:4px}
+.cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.cal-head button{width:44px;padding:0;font-size:20px}
+.cal-head strong{font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.dow{font-size:11px;color:var(--mut)}
+.d{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:10px;font-size:14px;position:relative;background:#faf5f8}
+.d.out{background:transparent}
+.d.p{background:var(--rose);color:#fff;font-weight:700}
+.d.pp{background:var(--rose-l);color:var(--rose-d);border:1.5px dashed var(--rose)}
+.d.t{outline:2.5px solid var(--ink);outline-offset:-2px}
+.legend{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;font-size:12px;color:var(--mut)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:4px;vertical-align:-2px;margin-inline-end:4px}
+.list .it{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}
+.list .it:last-child{border-bottom:0}
+.it small{color:var(--mut);display:block}
+.it .x{padding:6px 12px;min-height:36px;font-size:13px}
+.note{font-size:12.5px;color:var(--mut)}
+.warn{background:#fff6e5;border:1px solid #f3deaa;border-radius:12px;padding:10px;font-size:13px;margin-top:10px}
+.empty{color:var(--mut);text-align:center;padding:8px}
+a{color:var(--rose-d)}
+.edit{background:#fff8fb;border:1px dashed var(--rose);border-radius:12px;padding:10px;margin:6px 0}
+.toast{position:fixed;bottom:18px;inset-inline:0;margin:auto;width:max-content;max-width:90%;background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;opacity:0;transition:.25s;pointer-events:none;font-size:14px}
+.toast.on{opacity:1}
+details summary{cursor:pointer;font-weight:700;font-size:16px}
+details[open] summary{margin-bottom:10px}
+textarea{min-height:90px;direction:ltr;font-size:12px}
+.stat{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}
+.stat:last-child{border:0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><h1><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c3.2 4 5.5 7 5.5 10.2A5.5 5.5 0 0 1 12 18.2a5.5 5.5 0 0 1-5.5-5.5C6.5 9.500 8.800 6.500 12 2.500z" fill="#b83a64"/><path d="M9.200 13.200a3 3 0 0 0 2.300 2.800" stroke="#fff" stroke-width="1.600" fill="none" stroke-linecap="round"/></svg>دورتي</h1><span class="note">بياناتك على جهازك بس</span></header>
+
+<section class="card hero" id="hero"></section>
+
+<section class="card">
+<h2>سجّلي دورتك</h2>
+<div class="row">
+<div class="grow"><label for="startDate">أول يوم نزل فيه الدم</label><input type="date" id="startDate"></div>
+<button class="btn" id="addBtn" type="button">سجّلي</button>
+</div>
+<div class="row" style="margin-top:10px">
+<button class="btn sec grow" id="todayBtn" type="button">نزلت النهاردة</button>
+<button class="btn ghost grow" id="endBtn" type="button">خلّصت النهاردة</button>
+</div>
+</section>
+
+<section class="card">
+<div class="cal-head">
+<button class="btn sec" id="nextM" type="button" aria-label="الشهر التالي">‹</button>
+<strong id="monthLbl"></strong>
+<button class="btn sec" id="prevM" type="button" aria-label="الشهر السابق">›</button>
+</div>
+<div class="grid" id="dows"></div>
+<div class="grid" id="cal" style="margin-top:4px"></div>
+<div class="legend">
+<span><i style="background:var(--rose)"></i>دورة مسجّلة</span>
+<span><i style="background:var(--rose-l);border:1.5px dashed var(--rose)"></i>الموعد التقريبي الجاي</span>
+</div>
+</section>
+
+<section class="card">
+<h2>الدورات السابقة</h2>
+<div class="list" id="hist"></div>
+</section>
+
+<section class="card">
+<h2>إحصائياتك</h2>
+<div id="stats"></div>
+</section>
+
+<section class="card">
+<details>
+<summary>الإعدادات والنسخة الاحتياطية</summary>
+<div class="row">
+<div class="grow"><label for="setCycle">طول الدورة المعتاد (يوم)</label><input type="number" id="setCycle" min="21" max="45"></div>
+<div class="grow"><label for="setPeriod">مدة الدم المعتادة (يوم)</label><input type="number" id="setPeriod" min="1" max="10"></div>
+</div>
+<p class="note">لو سجّلتي دورتين أو أكتر، التطبيق بيحسب من تسجيلاتك الفعلية، والأرقام دي بتُستخدم في البداية بس.</p>
+<button class="btn sec" id="saveSet" type="button">احفظي الإعدادات</button>
+<hr style="border:0;border-top:1px solid var(--line);margin:16px 0">
+<p class="note">البيانات محفوظة في متصفح الموبايل ده فقط. لو مسحتي بيانات المتصفح أو غيرتي الموبايل هتضيع، فخدي نسخة احتياطية من وقت للتاني.</p>
+<div class="row">
+<button class="btn sec grow" id="expBtn" type="button">عرض النسخة الاحتياطية</button>
+<button class="btn ghost grow" id="dlBtn" type="button">تنزيل ملف</button>
+</div>
+<label for="bk" style="margin-top:10px">انسخي النص ده واحفظيه، أو الصقي نسخة قديمة هنا واضغطي استرجاع</label>
+<textarea id="bk" spellcheck="false"></textarea>
+<div class="row" style="margin-top:8px">
+<button class="btn ghost grow" id="impBtn" type="button">استرجاع من النص</button>
+<button class="btn danger grow" id="wipeBtn" type="button">مسح كل البيانات</button>
+</div>
+</details>
+</section>
+
+<p class="note"><b>تنبيه:</b> الموعد الجاي تقدير بسيط من متوسط الدورات اللي سجّلتيها، مش تشخيص ولا وسيلة لمنع الحمل ولا بيحدد فترة الخصوبة. المعتاد إن الدورة بين 21 و35 يوم والدم بيستمر لحد 7 أيام، وأي تغيير مقلق يستاهل تكلّمي دكتورة.
+المصادر: <a href="https://www.nhs.uk/symptoms/irregular-periods/" target="_blank" rel="noopener">NHS</a> · <a href="https://www.acog.org/womens-health/faqs/abnormal-uterine-bleeding" target="_blank" rel="noopener">ACOG</a></p>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+'use strict';
+var KEY='dawrati.v1';
+var MONTHS=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+var DOW=['س','ح','ن','ث','ر','خ','ج']; // Sat..Fri
+var mem=null;
+
+/* ---------- date helpers (integer day numbers, no DST issues) ---------- */
+function toDay(s){var p=s.split('-');return Math.round(Date.UTC(+p[0],+p[1]-1,+p[2])/864e5);}
+function fromDay(n){var d=new Date(n*864e5);return d.getUTCFullYear()+'-'+pad(d.getUTCMonth()+1)+'-'+pad(d.getUTCDate());}
+function pad(n){return n<10?'0'+n:''+n;}
+function todayStr(){var d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
+function today(){return window.__today?toDay(window.__today):toDay(todayStr());}
+function fmt(n){var p=fromDay(n).split('-');return (+p[2])+' '+MONTHS[+p[1]-1]+(p[0]!==fromDay(today()).split('-')[0]?' '+p[0]:'');}
+function plural(n,one,two,many){n=Math.abs(n);if(n===1)return one;if(n===2)return two;return n+' '+many;}
+function days(n){n=Math.abs(n);if(n===1)return 'يوم';if(n===2)return 'يومين';if(n>=3&&n<=10)return n+' أيام';return n+' يوم';}
+
+/* ---------- storage ---------- */
+function blank(){return {v:1,periods:[],cycle:28,plen:5};}
+function load(){
+  try{var r=localStorage.getItem(KEY);if(r){var d=JSON.parse(r);return sane(d);}}catch(e){}
+  return mem||blank();
+}
+function sane(d){
+  var o=blank();
+  if(d&&typeof d==='object'){
+    if(Array.isArray(d.periods)){
+      d.periods.forEach(function(p){
+        if(p&&/^\d{4}-\d{2}-\d{2}$/.test(p.start)){
+          var e={start:p.start};
+          if(p.end&&/^\d{4}-\d{2}-\d{2}$/.test(p.end)&&toDay(p.end)>=toDay(p.start)&&toDay(p.end)-toDay(p.start)<=30)e.end=p.end;
+          o.periods.push(e);
+        }
+      });
+    }
+    var c=+d.cycle,pl=+d.plen;
+    if(c>=21&&c<=45)o.cycle=Math.round(c);
+    if(pl>=1&&pl<=10)o.plen=Math.round(pl);
+  }
+  o.periods.sort(function(a,b){return a.start<b.start?-1:a.start>b.start?1:0;});
+  return o;
+}
+function save(){
+  mem=S;
+  try{localStorage.setItem(KEY,JSON.stringify(S));return true;}catch(e){toast('تعذّر الحفظ على المتصفح ده');return false;}
+}
+var S=load();
+
+/* ---------- prediction ---------- */
+/* Cycle length = days between first days of consecutive recorded periods.
+   Every recorded gap counts; nothing is silently dropped. */
+function gaps(){
+  var G=[],P=S.periods;
+  for(var i=1;i<P.length;i++)G.push({i:i,d:toDay(P[i].start)-toDay(P[i-1].start)});
+  return G;
+}
+function recentGaps(){return gaps().slice(-6).map(function(g){return g.d;});}
+function avgCycle(){
+  var L=recentGaps();
+  if(!L.length)return S.cycle;
+  var s=0;L.forEach(function(x){s+=x;});
+  return Math.round(s/L.length);
+}
+function avgPeriodLen(){
+  var arr=[];
+  S.periods.forEach(function(p){if(p.end)arr.push(toDay(p.end)-toDay(p.start)+1);});
+  arr=arr.slice(-6);
+  if(!arr.length)return S.plen;
+  var s=0;arr.forEach(function(x){s+=x;});
+  return Math.max(1,Math.round(s/arr.length));
+}
+/* One approximate next period only (errors compound if we project further).
+   With 2+ recorded gaps we also give the range seen in the last 6 gaps. */
+function nextPeriod(){
+  var P=S.periods;if(!P.length)return null;
+  var last=toDay(P[P.length-1].start),L=recentGaps(),pl=avgPeriodLen(),c=avgCycle();
+  var r={start:last+c,end:last+c+pl-1,c:c,pl:pl,lo:null,hi:null};
+  if(L.length>=2){r.lo=last+Math.min.apply(null,L);r.hi=last+Math.max.apply(null,L);}
+  return r;
+}
+function spread(){
+  var L=recentGaps();
+  if(L.length<2)return 0;
+  return Math.max.apply(null,L)-Math.min.apply(null,L);
+}
+function outsideTypical(L){return L.some(function(x){return x<21||x>35;});}
+function currentPeriod(){
+  var P=S.periods;if(!P.length)return null;
+  var p=P[P.length-1],t=today(),st=toDay(p.start);
+  if(t<st)return null;
+  if(p.end)return t<=toDay(p.end)?{p:p,day:t-st+1,ongoing:false}:null;
+  if(t-st<Math.max(avgPeriodLen()+3,8))return {p:p,day:t-st+1,ongoing:true};
+  return null;
+}
+
+/* ---------- actions ---------- */
+function hasStart(ds){return S.periods.some(function(p){return p.start===ds;});}
+function addPeriod(dateStr){
+  if(!dateStr){toast('اختاري التاريخ الأول');return false;}
+  var d=toDay(dateStr);
+  if(d>today()){toast('مينفعش تسجّلي تاريخ في المستقبل');return false;}
+  if(d<today()-365*5){toast('التاريخ قديم قوي');return false;}
+  if(hasStart(dateStr)){toast('التاريخ ده مسجّل قبل كده');return false;}
+  S.periods.push({start:dateStr});
+  S.periods.sort(function(a,b){return a.start<b.start?-1:1;});
+  var idx=S.periods.findIndex(function(p){return p.start===dateStr;}),warn='';
+  [idx-1,idx].forEach(function(j){
+    if(j>=0&&j+1<S.periods.length){var g=toDay(S.periods[j+1].start)-toDay(S.periods[j].start);if(g<15)warn=' (الفاصل عن اللي جنبها '+g+' يوم، لو غلط عدّليها أو احذفيها)';}
+  });
+  save();render();toast('اتسجّلت'+warn);return true;
+}
+function endPeriod(){
+  var P=S.periods;if(!P.length){toast('سجّلي أول يوم الأول');return false;}
+  var p=P[P.length-1],t=today(),st=toDay(p.start);
+  if(t<st){toast('أول يوم في المستقبل، مينفعش تخلّصيها');return false;}
+  if(p.end){toast('آخر دورة اتقفلت قبل كده، تقدري تعدّليها من السجل');return false;}
+  if(t-st>30){toast('آخر بداية مسجّلة من أكتر من 30 يوم. عدّلي التواريخ من السجل');return false;}
+  p.end=fromDay(t);save();render();toast('اتسجّل إن الدم خلص');return true;
+}
+/* validate+apply a correction. returns error text or '' */
+function editPeriod(i,start,end){
+  var P=S.periods;if(!P[i])return 'مش لاقية الدورة دي';
+  if(!start)return 'أول يوم مطلوب';
+  var s=toDay(start),t=today();
+  if(s>t)return 'أول يوم في المستقبل';
+  if(s<t-365*5)return 'التاريخ قديم قوي';
+  for(var k=0;k<P.length;k++)if(k!==i&&P[k].start===start)return 'فيه دورة تانية بنفس البداية';
+  var e=null;
+  if(end){
+    e=toDay(end);
+    if(e<s)return 'آخر يوم قبل أول يوم';
+    if(e>t)return 'آخر يوم في المستقبل';
+    if(e-s>30)return 'المدة أطول من 30 يوم';
+    for(var k2=0;k2<P.length;k2++)if(k2!==i){var o=toDay(P[k2].start);if(o>s&&o<=e)return 'المدة دي بتتخطى بداية دورة تانية';}
+  }
+  P[i]=end?{start:start,end:end}:{start:start};
+  S.periods.sort(function(a,b){return a.start<b.start?-1:1;});
+  save();editing=-1;render();toast('اتعدّلت');return '';
+}
+var editing=-1;
+function delPeriod(i){
+  var b=document.querySelector('[data-del="'+i+'"]');
+  if(b&&b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='تأكيد الحذف؟';setTimeout(function(){if(b){b.dataset.sure='';b.textContent='حذف';}},3500);return;}
+  S.periods.splice(i,1);editing=-1;save();render();toast('اتحذفت');
+}
+
+/* ---------- render ---------- */
+var viewY,viewM;
+function el(id){return document.getElementById(id);}
+function ringSvg(cd,c,pl){
+  var R=82,C=2*Math.PI*R;
+  var g='<svg viewBox="0 0 200 200" class="ring" aria-hidden="true"><circle cx="100" cy="100" r="'+R+'" fill="none" stroke="#f3e6ec" stroke-width="14"/>';
+  var len=Math.min(pl,c)/c*C;
+  g+='<circle cx="100" cy="100" r="'+R+'" fill="none" stroke="#b83a64" stroke-width="14" stroke-linecap="round" stroke-dasharray="'+Math.max(len-3,1)+' '+C+'" transform="rotate(-90 100 100)"/>';
+  if(cd>=1){
+    var ang=((Math.min(cd,c)-0.5)/c)*2*Math.PI-Math.PI/2;
+    g+='<circle cx="'+(100+R*Math.cos(ang)).toFixed(1)+'" cy="'+(100+R*Math.sin(ang)).toFixed(1)+'" r="9" fill="#fff" stroke="#2b2230" stroke-width="4"/>';
+  }
+  return g+'</svg>';
+}
+function dword(n){return n===1?'يوم':n===2?'يومين':n<=10?'أيام':'يوم';}
+function heroHtml(){
+  var P=S.periods;
+  if(!P.length)return '<div class="ringbox"><svg viewBox="0 0 200 200" class="ring"><circle cx="100" cy="100" r="82" fill="none" stroke="#f3e6ec" stroke-width="14"/></svg><div class="ringc"><div class="mid">ابدأي هنا</div></div></div><div class="sub">سجّلي أول يوم نزل فيه الدم في آخر دورة، وأنا أحسب موعدًا تقريبيًا للجاية.</div>';
+  var cur=currentPeriod(),np=nextPeriod(),t=today();
+  var lastStart=toDay(P[P.length-1].start),cd=t-lastStart+1;
+  var lbl,big,sub,h='';
+  if(cur){lbl='فترة الدورة';big='يوم '+cur.day;sub=cur.ongoing?'لو الدم خلص اضغطي «خلّصت النهاردة»':'اتقفلت في '+fmt(toDay(cur.p.end));}
+  else{
+    var diff=np.start-t;
+    if(diff>0){lbl='الجاية تقريبًا بعد';big=diff;sub=dword(diff)+' · حوالي '+fmt(np.start);}
+    else if(diff===0){lbl='الموعد التقريبي';big='النهاردة';sub='لو نزلت اضغطي «نزلت النهاردة»';}
+    else{lbl='عدّى الموعد التقريبي بـ';big=-diff;sub=dword(-diff)+' · التوقع مجرد متوسط، والدورة ممكن تتقدم أو تتأخر';}
+  }
+  h+='<div class="ringbox">'+ringSvg(cd,np.c,np.pl)+'<div class="ringc"><div class="lbl">'+lbl+'</div><div class="big">'+big+'</div></div></div><div class="sub">'+sub+'</div>';
+  var chips='';
+  if(!cur&&np.lo!==null&&np.lo!==np.hi&&np.lo>=t-0)chips+='<span class="chip">غالبًا بين <b>'+fmt(np.lo)+'</b> و<b>'+fmt(np.hi)+'</b></span>';
+  chips+='<span class="chip">متوسط الدورة <b>'+np.c+'</b> يوم</span>';
+  h+='<div class="chips">'+chips+'</div>';
+  var L=recentGaps(),notes=[];
+  if(L.length&&(outsideTypical(L)||spread()>7))notes.push('دوراتك المسجّلة فيها تفاوت أو خارج المعتاد (21 إلى 35 يوم، والفرق بين الدورات أقل من 7 أيام عادة)، فالتوقع هنا أقل دقة. لو ده شكل دورتك الدايم، اعرضيه على دكتورة.');
+  if(L.some(function(x){return x>60;}))notes.push('فيه فاصل أكتر من 60 يوم بين دورتين مسجّلتين. لو فيه دورة نسيتي تسجّليها ضيفيها بتاريخها، لأن الفاصل ده داخل في المتوسط.');
+  if(t-lastStart>90&&!cur)notes.push('عدّى أكتر من 3 شهور على آخر بداية مسجّلة. لو مش حامل ولا بترضّعي، كلّمي دكتورة.');
+  if(!L.length)notes.push('التوقع على أساس '+S.cycle+' يوم (من الإعدادات)، لحد ما تسجّلي دورة تانية.');
+  notes.forEach(function(n){h+='<div class="warn">'+n+'</div>';});
+  return h;
+}
+function calHtml(){
+  var first=Date.UTC(viewY,viewM,1),dim=new Date(Date.UTC(viewY,viewM+1,0)).getUTCDate();
+  var dayNum0=Math.round(first/864e5);
+  var wd=new Date(first).getUTCDay();
+  var lead=(wd+1)%7;
+  var np=nextPeriod(),t=today(),P=S.periods,cells='';
+  var pa=null,pb=null;
+  if(np){if(np.lo!==null){pa=np.lo;pb=np.hi+np.pl-1;}else{pa=np.start;pb=np.end;}}
+  for(var i=0;i<lead;i++)cells+='<div class="d out"></div>';
+  for(var d=1;d<=dim;d++){
+    var n=dayNum0+d-1,cls='d',logged=false;
+    for(var j=0;j<P.length;j++){
+      var s=toDay(P[j].start),e=P[j].end?toDay(P[j].end):s+avgPeriodLen()-1;
+      if(!P[j].end&&j<P.length-1)e=Math.min(e,toDay(P[j+1].start)-1);
+      if(n>=s&&n<=e){logged=true;break;}
+    }
+    if(logged)cls+=' p';
+    else if(pa!==null&&n>=pa&&n<=pb)cls+=' pp';
+    if(n===t)cls+=' t';
+    cells+='<div class="'+cls+'">'+d+'</div>';
+  }
+  return cells;
+}
+function histHtml(){
+  var P=S.periods;
+  if(!P.length)return '<div class="empty">لسه مفيش تسجيلات</div>';
+  var h='';
+  for(var i=P.length-1;i>=0;i--){
+    var p=P[i];
+    if(i===editing){
+      h+='<div class="edit"><div class="row"><div class="grow"><label>أول يوم</label><input type="date" id="eS" max="'+fromDay(today())+'" value="'+p.start+'"></div><div class="grow"><label>آخر يوم (اختياري)</label><input type="date" id="eE" max="'+fromDay(today())+'" value="'+(p.end||'')+'"></div></div><div class="note" id="eErr" style="color:#b3261e;min-height:18px"></div><div class="row"><button class="btn grow" type="button" data-save="'+i+'">حفظ</button><button class="btn ghost grow" type="button" data-cancel="1">إلغاء</button></div></div>';
+      continue;
+    }
+    var notes=[];
+    if(i>0){
+      var c=toDay(p.start)-toDay(P[i-1].start);
+      notes.push('بعد '+days(c)+' من اللي قبلها');
+      if(c<21||c>35)notes.push('خارج المعتاد (21 إلى 35 يوم)');
+    }
+    if(p.end){var du=toDay(p.end)-toDay(p.start)+1;notes.push('مدة الدم '+days(du));if(du>7)notes.push('أطول من 7 أيام');}
+    else notes.push('مدة الدم غير مسجّلة');
+    h+='<div class="it"><div><b>'+fmt(toDay(p.start))+'</b><small>'+notes.join(' · ')+'</small></div><div class="row"><button class="btn sec x" type="button" data-edit="'+i+'">تعديل</button><button class="btn danger x" type="button" data-del="'+i+'">حذف</button></div></div>';
+  }
+  return h;
+}
+function statsHtml(){
+  var L=recentGaps();
+  if(!S.periods.length)return '<div class="empty">هتظهر هنا بعد أول تسجيل</div>';
+  var h='<div class="stat"><span>عدد الدورات المسجّلة</span><b>'+S.periods.length+'</b></div>';
+  h+='<div class="stat"><span>متوسط طول الدورة'+(L.length?' (آخر '+L.length+')':'')+'</span><b>'+avgCycle()+' يوم'+(L.length?'':' (من الإعدادات)')+'</b></div>';
+  if(L.length>1)h+='<div class="stat"><span>أقصر / أطول دورة</span><b>'+Math.min.apply(null,L)+' / '+Math.max.apply(null,L)+' يوم</b></div>';
+  h+='<div class="stat"><span>متوسط مدة الدم</span><b>'+avgPeriodLen()+' يوم</b></div>';
+  h+='<div class="stat"><span>الموعد التقريبي الجاي</span><b>'+fmt(nextPeriod().start)+'</b></div>';
+  return h;
+}
+function render(){
+  el('hero').innerHTML=heroHtml();
+  el('monthLbl').textContent=MONTHS[viewM]+' '+viewY;
+  el('cal').innerHTML=calHtml();
+  el('hist').innerHTML=histHtml();
+  el('stats').innerHTML=statsHtml();
+  el('setCycle').value=S.cycle;el('setPeriod').value=S.plen;
+}
+var tt;
+function toast(m){var t=el('toast');t.textContent=m;t.className='toast on';clearTimeout(tt);tt=setTimeout(function(){t.className='toast';},3200);}
+
+/* ---------- backup ---------- */
+function exportText(){return JSON.stringify({app:'dawrati',v:1,periods:S.periods,cycle:S.cycle,plen:S.plen});}
+function importText(txt){
+  try{
+    var d=JSON.parse(txt);
+    if(!d||d.app!=='dawrati'||!Array.isArray(d.periods))throw 0;
+    var n=sane(d);
+    if(S.periods.length&&!window.__noconfirm&&!confirm('ده هيستبدل البيانات الحالية. متأكدة؟'))return;
+    S=n;save();render();toast('اتسترجعت '+n.periods.length+' دورة');
+  }catch(e){toast('النص ده مش نسخة احتياطية صحيحة');}
+}
+
+/* ---------- wiring ---------- */
+function init(){
+  var t=new Date(today()*864e5);viewY=t.getUTCFullYear();viewM=t.getUTCMonth();
+  el('dows').innerHTML=DOW.map(function(x){return '<div class="dow">'+x+'</div>';}).join('');
+  el('startDate').max=fromDay(today());el('startDate').value=fromDay(today());
+  el('addBtn').onclick=function(){addPeriod(el('startDate').value);};
+  el('todayBtn').onclick=function(){addPeriod(fromDay(today()));};
+  el('endBtn').onclick=endPeriod;
+  el('prevM').onclick=function(){viewM--;if(viewM<0){viewM=11;viewY--;}render();};
+  el('nextM').onclick=function(){viewM++;if(viewM>11){viewM=0;viewY++;}render();};
+  el('hist').onclick=function(e){
+    var b;
+    if((b=e.target.closest('[data-del]')))return delPeriod(+b.dataset.del);
+    if((b=e.target.closest('[data-edit]'))){editing=+b.dataset.edit;render();return;}
+    if(e.target.closest('[data-cancel]')){editing=-1;render();return;}
+    if((b=e.target.closest('[data-save]'))){var err=editPeriod(+b.dataset.save,el('eS').value,el('eE').value);if(err)el('eErr').textContent=err;}
+  };
+  el('saveSet').onclick=function(){
+    var c=+el('setCycle').value,p=+el('setPeriod').value;
+    if(!(c>=21&&c<=45)){toast('طول الدورة بين 21 و45 يوم');return;}
+    if(!(p>=1&&p<=10)){toast('مدة الدم بين 1 و10 أيام');return;}
+    S.cycle=Math.round(c);S.plen=Math.round(p);save();render();toast('اتحفظت');
+  };
+  el('expBtn').onclick=function(){el('bk').value=exportText();el('bk').select();toast('انسخي النص واحفظيه في مكان آمن');};
+  el('dlBtn').onclick=function(){
+    try{var b=new Blob([exportText()],{type:'application/json'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='dawrati-backup-'+fromDay(today())+'.json';document.body.appendChild(a);a.click();a.remove();}catch(e){el('bk').value=exportText();toast('انسخي النص من الخانة');}
+  };
+  el('impBtn').onclick=function(){importText(el('bk').value.trim());};
+  el('wipeBtn').onclick=function(){
+    var b=el('wipeBtn');
+    if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='اضغطي تاني للتأكيد';setTimeout(function(){b.dataset.sure='';b.textContent='مسح كل البيانات';},3500);return;}
+    S=blank();save();render();b.dataset.sure='';b.textContent='مسح كل البيانات';toast('اتمسحت كل البيانات');
+  };
+  render();
+  if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){navigator.serviceWorker.register('sw.js').catch(function(){});}
+}
+window.__app={addPeriod:addPeriod,endPeriod:endPeriod,editPeriod:editPeriod,nextPeriod:nextPeriod,avgCycle:avgCycle,state:function(){return S;},importText:importText,exportText:exportText,render:render,setState:function(x){S=sane(x);save();render();}};
+init();
+})();
+</script>
+</body>
+</html>
